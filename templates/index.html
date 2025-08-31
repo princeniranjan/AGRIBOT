@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AgriBot ✦ Creative UI</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
+
+  <!-- Prism (code highlighting) -->
+  <link href="https://cdn.jsdelivr.net/npm/prismjs/themes/prism-tomorrow.css" rel="stylesheet" />
+
+  <!-- Main stylesheet -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+  <div class="app-wrap">
+    <aside class="left-panel">
+      <div class="brand">
+        <div class="logo">
+          <svg viewBox="0 0 64 64" class="plant" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M32 52s-2-18 12-24c0 0-10-2-12 6" />
+              <path d="M32 52s2-18-12-24c0 0 10-2 12 6" />
+              <path d="M32 28c6-12 18-14 18-14s-8 10-18 14z" />
+              <path d="M32 28c-6-12-18-14-18-14s8 10 18 14z" />
+            </g>
+          </svg>
+        </div>
+        <div class="title">
+          <h2>AgriBot</h2>
+          <p>Smart Farming Assistant</p>
+        </div>
+      </div>
+
+      <div class="tips">
+        <h3>Pro tips</h3>
+        <ul>
+          <li>Ask crop-specific questions (e.g., "maize irrigation schedule").</li>
+          <li>Attach a soil photo for your own local notes (won't auto-send).</li>
+          <li>Use voice input for hands-free queries.</li>
+        </ul>
+      </div>
+
+      <div class="settings">
+        <label class="switch" title="Enable/disable voice responses">
+          <input id="voiceToggle" type="checkbox">
+          <span class="slider"></span>
+        </label>
+        <span style="margin-left:8px">Voice Output</span>
+      </div>
+    </aside>
+
+    <main class="chat-area">
+      <header class="chat-header">
+        <div class="chat-title">
+          <i class="fas fa-seedling" aria-hidden="true"></i>
+          <div>
+            <h3>AgriBot</h3>
+            <small>Ready to help · Creative UI</small>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <!-- NEW: New Chat button -->
+          <button id="newChatBtn" title="Start a new chat (server)"><i class="fas fa-plus"></i> New Chat</button>
+
+          <!-- stopBtn toggles Pause/Resume depending on state -->
+          <button id="stopBtn" title="Pause / Resume (when typing)"><i class="fas fa-pause"></i></button>
+          <button id="clearBtn" title="Clear chat (client)"><i class="fas fa-trash"></i></button>
+          <button id="themeBtn" title="Toggle theme"><i class="fas fa-moon"></i></button>
+        </div>
+      </header>
+
+      <section id="chatWindow" class="chat-window" aria-live="polite">
+        <!-- messages appended here by script -->
+      </section>
+
+      <div id="suggestionBar" class="suggestion-bar" aria-hidden="false">
+        <!-- dynamic chips inserted here -->
+      </div>
+
+      <footer class="composer">
+        <div class="controls">
+          <button id="micBtn" class="mic" title="Start voice input"><i class="fas fa-microphone"></i></button>
+          <input id="messageInput" type="text" placeholder="Ask AgriBot (or press mic)..." autocomplete="off" />
+          <input id="fileInput" type="file" accept="image/*" style="display:none" />
+          <button id="attachBtn" title="Attach image"><i class="fas fa-paperclip"></i></button>
+          <button id="sendBtn" title="Send"><i class="fas fa-paper-plane"></i></button>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Libraries: marked (markdown) and Prism (syntax highlight) -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/prism.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs/components/prism-python.min.js"></script>
+
+  <!-- Main script -->
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
